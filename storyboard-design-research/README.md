@@ -15,7 +15,7 @@ Copy this folder to `~/.claude/skills/storyboard-design-research/`
 
 ### Claude app (web, desktop, phone)
 Zip this folder and upload it on the Plugins page (Add > Upload plugin).
-Turn on web search. Connect Canva for concept images (optional).
+Turn on web search. Sketches are drawn by Claude; Miro is optional for team review.
 
 ## Use
 Upload a concept deck PDF and say: "Do design research on this storyboard."

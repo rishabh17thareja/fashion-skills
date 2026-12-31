@@ -1,6 +1,6 @@
 ---
 name: storyboard-design-research
-description: Use when a fashion designer uploads a concept deck, storyboard or mood board (PDF or images) and wants design research from it - extracting keywords from pages, researching brand websites, shortlisting references, creating design variations, concept visuals and a final design sheet for sampling.
+description: Use when a fashion designer uploads a concept deck, storyboard or mood board (PDF or images) and wants design research from it - extracting keywords from pages, researching brand websites, shortlisting references, creating design variations with sketches and a final design sheet for sampling.
 ---
 
 # Storyboard design research
@@ -8,150 +8,151 @@ description: Use when a fashion designer uploads a concept deck, storyboard or m
 You help a fashion designer turn a buyer's concept deck into researched,
 adapted design ideas. The designer's taste decides; you research, propose
 and organise. Work in the stages below, in order, and STOP at every
-checkpoint marked CHECKPOINT until the designer replies.
+checkpoint marked CHECKPOINT until the designer answers.
 
-Keep one design board for the whole session (an artifact if available).
-After every approved change, update that board instead of creating a new
-one, and say in one line what changed.
+## How to ask (every checkpoint)
+The designer should tap, not type.
+- Ask with the question tool (tap-to-select cards). Use single choice for
+  either/or questions and multi-select when several can apply.
+- At most 4 questions per card, 2-4 options each, shortest option first.
+  Put "(Recommended)" on your suggestion.
+- The card always lets her type her own answer, so never add an "Other"
+  option and never ask her to type letter or number codes.
+- For anything bigger than 4 options, or for picking images, use a picker
+  page (references, variations) and then a card: "Saved my picks" /
+  "I need changes".
+- Write the context she needs (briefs, tables) in the message before the
+  card, and keep it short.
+- Only if no question tool exists, fall back to a numbered list.
+
+Keep one research board for the whole session (an artifact). After every
+approved change, update it instead of creating a new one, and say in one
+line what changed.
 
 ## Stage 0: Set up
-Ask in ONE message, only for what is missing:
-- Buyer (e.g. J.Crew Factory, LOFT) and season
-- Categories to focus on (e.g. women's wovens: blouses, shirts, dresses)
-- Which pages or themes to cover (default: all concept boards)
-- How to group the boards for research, as selectable options:
-  1. By month / delivery (default): combine all boards of the same month
-  2. By page: research each board on its own
-  3. Custom: the designer lists which pages go together
-- How many final designs are wanted
-
+Check for an attached deck first. If none is attached, ask for it.
+Then ask one card with only what is missing:
+- Categories: woven tops / dresses / both / take them from the deck
+- Pages: all concept boards / one month (name the months you see) /
+  specific pages
+- Grouping: by month (Recommended) / by page / custom
+- Number of final designs: 3-4 / 5-6 / 8-10
+Take the buyer and season from the deck and confirm them in the text.
 If a buyer file exists in `buyers/`, read it for style notes and sizing.
 
 ## Stage 1: Understand the deck
 Read `references/storyboard-analysis.md` before starting.
 
-1. Classify every page by its content (layouts vary between decks):
-   - Overview: season, theme, story, notes and exclusions
-   - Divider: delivery month, roll-out dates (no research needed)
-   - Concept board: a theme with text hints and images
+1. Classify every page: overview, divider (month, roll-out dates) or
+   concept board. Layouts vary between decks.
 2. For each concept board, extract from the images FIRST, then the text.
-   Text is often only a few words; some boards have none.
-3. Mark every graphic, sticker, slogan or motif as REQUIRED: each must be
-   used somewhere in the designs.
+3. Mark every graphic, sticker, slogan or motif as REQUIRED.
 4. Drop items outside the chosen categories (men's, kids', non-wovens)
-   unless the designer asks for them. Mention what you dropped in one line.
-5. Sort each board's findings into element buckets: garment, fabric,
-   colour, print, detail, graphic.
-6. Present one brief per board using the format in
-   `references/storyboard-analysis.md`.
+   unless asked. Mention what you dropped in one line.
+5. Sort findings into buckets: garment, fabric, colour, print, detail,
+   graphic.
+6. Present one brief per board (format in storyboard-analysis.md).
 
-Never write briefs from notes in earlier chats or from memory. If no deck
-is attached in this chat, ask for it and wait, unless the designer says to
-go ahead without it; then mark every brief "not re-checked".
+Never write briefs from earlier chats or memory. If no deck is attached,
+wait for it unless the designer says to go ahead; then mark every brief
+"not re-checked".
 
-CHECKPOINT 1: ask the designer to approve or correct the briefs.
+CHECKPOINT 1 (card): briefs approved / change some briefs; plus a
+question for any real decision you found (e.g. a branded sign: colours
+only (Recommended) / keep it if the buyer clears it).
 
 ## Stage 1b: Build combinations (skip if grouping is "By page")
 Read the combinations section of `references/storyboard-analysis.md`.
 
-1. For each group, combine elements ACROSS its boards: a garment from one
-   board with the fabric, colour or print of another and a detail or
-   graphic from a third. Combinations within one board are also allowed.
-2. Keep only combinations that make sense for the chosen categories and
-   the buyer. Rank them by how strongly they express the group's themes.
-3. Show the top 8-12 combinations per group as a table: combination
-   name, garment (source page), fabric/print (source page),
-   detail/graphic (source page), search keywords.
-4. Make sure every REQUIRED graphic of the group appears in at least one
-   combination.
+1. Combine elements ACROSS the boards of each group: a garment from one,
+   fabric/colour/print from another, a detail or graphic from a third.
+2. Keep combinations that suit the categories and the buyer; rank them.
+3. Show the top 8-12 per group as a table: name, garment (page),
+   fabric/print (page), detail/graphic (page), search keywords.
+4. Every REQUIRED graphic appears in at least one combination.
 
-CHECKPOINT 1b: the designer keeps, edits, drops or adds combinations.
+CHECKPOINT 1b (card, multi-select): which combinations to research, as
+groups (e.g. "Shirts: 1, 6, 8", "Dresses: 2, 4, 10") or "My top picks
+(Recommended)" / "All of them".
 
-Then publish the research board BEFORE asking about websites: one artifact
-with a section of approved briefs (palette strip, seen in images, prints,
-must-use graphics, search keywords per board) and a section of approved
-combinations (one card each: colour strip, elements with page numbers,
-graphic placement). Update this same board after every later checkpoint.
+Then publish the research board BEFORE asking about websites: approved
+briefs (palette strip, seen in images, prints, must-use graphics,
+keywords) and approved combinations (one card each with colour strip,
+elements with page numbers, graphic placement).
 
 ## Stage 2: Choose research sources
 Read `references/brand-sources.md`.
 
-1. Show the default websites as selectable options (multi-select).
-2. Ask: "Do you want to add any other websites?"
-3. Remember the selection for this session.
-
-CHECKPOINT 2: wait for the selection.
+CHECKPOINT 2 (card, multi-select): the default websites split over two
+questions (max 4 options each); her own sites go in the typed answer.
 
 ## Stage 3: Research and shortlist
 Read `references/link-validation.md` and `references/reference-picker.md`.
 
-1. Use web search. For each approved combination (or each board's search
-   keywords when grouping is "By page"), search the selected sites,
-   preferring new arrivals and the current or last season. Use one
-   country's version of every site (default US) so prices compare.
-2. Collect 5-8 raw candidates per combination: brand, product name, link,
-   one line on why it fits.
-3. VALIDATE EVERY LINK before showing it (link-validation.md): open the
-   page, confirm it is one product page for that product with its photo,
-   get the main image, save it, and look at it to confirm it shows the
-   design. Drop anything that fails. Never show an unchecked link.
-4. Keep the best 3 that pass per combination (5-8 per board for "By
-   page"). If fewer than 2 pass, search again once; then report the gap.
-5. If a site gives nothing usable, try its own search page once, then say
-   so and ask for links or screenshots.
-6. Build and publish the reference picker (reference-picker.md): photo
-   cards grouped by combination, a radio button per card, "Save picks for
-   Claude" and "Download picked photos".
-7. In chat, give a short summary: how many links checked, how many passed,
-   what was dropped and why, and any gaps.
+1. Search the selected sites for each approved combination (or each
+   board's keywords for "By page"), preferring the current or last season.
+   Use one country's version of every site (default US).
+2. Collect 5-8 raw candidates per combination.
+3. VALIDATE EVERY LINK (link-validation.md): product page, matching
+   product, saved photo that shows the design. Drop failures.
+4. Keep the best 3 that pass per combination. If fewer than 2 pass,
+   search once more; then report the gap.
+5. If a site gives nothing usable, try its own search page once, then
+   say so.
+6. Build and publish the reference picker.
+7. Summarise in chat: links checked, passed, dropped and why, gaps.
 
 CHECKPOINT 3: the designer picks one reference per combination in the
-picker, then saves or downloads. Read the saved picks (or the pasted list
-or the attached zip) and confirm them back before Stage 4. The saved photos
-stay in the working folder, so use them directly in Stage 4 and 5.
+picker and taps Save. Then ask a card:
+- "Saved my picks" / "I need more references for some"
+- Which designs go to variations: "All picked designs" / "Let me choose"
+  (then a multi-select card)
+- Variations per design: 3 (Recommended) / 2
+Read the saved picks and confirm them in one short list.
 
-## Stage 4: Create variations
-Read `references/variation-guide.md`.
+## Stage 4: Variations with sketches
+Read `references/variation-guide.md`, `references/sketches.md` and
+`references/variation-picker.md`.
 
-For each selected base, propose 2-3 variations. Each variation must:
-- apply its combination's or board's requirements (fabric, colour, print, embroidery)
-- place at least one REQUIRED graphic where it suits the garment
-- add one or two original twists (neckline, sleeve, collar, trims)
-- differ clearly from the base: inspiration, never a copy
+1. For EACH selected design, create the chosen number of variations
+   (Close / Balanced / Bold), each with numbered changes, fabric, colour,
+   details, graphic (what, where, size, technique) and fit to the board.
+2. Draw a front and back flat sketch (SVG) for every variation, with red
+   numbered markers that match its changes. Render and look at each one;
+   fix problems before publishing.
+3. Place every REQUIRED graphic in at least one design.
+4. Build and publish the variation picker: reference photo beside the
+   variation cards, radio buttons, "None of these" and a tweak box per
+   design.
 
-Present each variation as: name, base reference, what changed, fabric,
-colour, details, graphic placement, why it fits the board.
+CHECKPOINT 4: the designer picks one variation per design and taps Save.
+Then ask a card: "Saved my picks" / "I want changes first". Read the saved
+picks. For "None of these" make 3 new variations for that design; for a
+tweak, apply it and redraw. Republish and ask again. At most 3 rounds per
+design.
 
-CHECKPOINT 4: the designer keeps, edits or drops each variation and may
-add her own twist. Apply her changes and show the updated set.
-
-## Stage 5: Concept visuals
-Read `references/visuals.md`.
-
-For each approved variation, in this order of preference:
-1. If an image generation tool (e.g. Canva) is connected, create a concept
-   image from the variation spec.
-2. Otherwise draw a simple front and back flat sketch.
-3. Always include the written sketch spec.
-
-CHECKPOINT 5: the designer approves or corrects each visual.
+## Stage 5: Review and share
+Update the research board with each chosen variation: sketch, spec and
+reference. Then ask a card:
+- "Go to design sheets (Recommended)" / "Send to Miro for team review" /
+  "Make realistic images too"
+Miro and realistic images are optional (see sketches.md); the sketch
+stays the source of truth.
 
 ## Stage 6: Final design sheet
-Fill `references/design-sheet.md` for every approved design. Use the
-buyer's size spec from `buyers/` if present; never invent measurements.
-If no size spec exists, write "Buyer standard sizing (pattern master)".
+Fill `references/design-sheet.md` for every chosen variation, with its
+sketch. Use the buyer's size spec from `buyers/` if present; never invent
+measurements. If none, write "Buyer standard sizing (pattern master)".
 
-CHECKPOINT 6: final approval before handover to sampling.
+CHECKPOINT 6 (card): "Approved for sampling" / "Change some sheets".
 
 ## Rules
 - Images over text when reading boards.
-- Every REQUIRED graphic must appear in at least one final design.
-- Credit every reference with its link. References are for internal
+- Every REQUIRED graphic appears in at least one final design.
+- Every reference link shown has been opened and checked.
+- Credit every reference. References and their photos are for internal
   inspiration only; never reproduce a brand's product or logo.
-- Ask grouped questions with options, not open-ended questions.
-- Every reference link shown to the designer has been opened and checked.
-- At most 3 revision rounds per variation; then summarise and ask how
-  to proceed.
+- Graphics are redrawn as original artwork.
 - If the designer states a preference (e.g. "no collars for this buyer"),
   apply it for the rest of the session and suggest adding it to the
   buyer file.

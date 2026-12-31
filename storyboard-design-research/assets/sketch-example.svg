@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" font-family="Arial, sans-serif">
+  <!-- Example flat sketch: band-neck shirt, front and back. Copy the style, not the shape. -->
+  <title>Shamrock band-neck shirt, front and back</title>
+  <defs>
+    <pattern id="stripe" width="14" height="14" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#f8f5e8"/><rect width="14" height="6" fill="#0f8a5a"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="520" fill="#ffffff"/>
+  <g stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round" fill="url(#stripe)">
+    <!-- FRONT -->
+    <path d="M150 70 L120 80 L60 120 L30 300 L70 310 L105 175 L110 450 Q200 470 290 450 L295 175 L330 310 L370 300 L340 120 L280 80 L250 70 Q200 95 150 70 Z"/>
+    <path d="M150 70 Q200 95 250 70 L250 58 Q200 80 150 58 Z" fill="#f8f5e8"/>
+    <line x1="200" y1="88" x2="200" y2="458" fill="none"/>
+    <line x1="210" y1="88" x2="210" y2="458" fill="none" stroke-dasharray="4 4"/>
+    <g fill="#ffffff"><circle cx="205" cy="120" r="4"/><circle cx="205" cy="180" r="4"/><circle cx="205" cy="240" r="4"/><circle cx="205" cy="300" r="4"/><circle cx="205" cy="360" r="4"/><circle cx="205" cy="420" r="4"/></g>
+    <path d="M38 270 L72 280" fill="none"/><path d="M362 270 L328 280" fill="none"/>
+    <!-- BACK -->
+    <path d="M550 70 L520 80 L460 120 L430 300 L470 310 L505 175 L510 450 Q600 470 690 450 L695 175 L730 310 L770 300 L740 120 L680 80 L650 70 Q600 80 550 70 Z"/>
+    <path d="M550 70 Q600 80 650 70 L650 58 Q600 66 550 58 Z" fill="#f8f5e8"/>
+    <path d="M512 150 Q600 165 688 150" fill="none"/>
+  </g>
+  <!-- graphic placement: shamrock oval on left chest, about 5 cm -->
+  <g transform="translate(250 145)">
+    <ellipse rx="22" ry="26" fill="#ffffff" stroke="#0f8a5a" stroke-width="2" stroke-dasharray="3 2"/>
+    <path d="M0 -10 a6 6 0 1 1 6 8 a6 6 0 1 1 -6 6 a6 6 0 1 1 -6 -6 a6 6 0 1 1 6 -8 M0 2 L0 16" fill="#0f8a5a" stroke="#0f8a5a" stroke-width="1.5"/>
+  </g>
+  <!-- change markers: numbers match the "what changed" list -->
+  <g font-size="14" font-weight="700" text-anchor="middle">
+    <g><circle cx="200" cy="40" r="13" fill="#d9363e"/><text x="200" y="45" fill="#fff">1</text><line x1="200" y1="53" x2="200" y2="64" stroke="#d9363e" stroke-width="2"/></g>
+    <g><circle cx="310" cy="125" r="13" fill="#d9363e"/><text x="310" y="130" fill="#fff">2</text><line x1="298" y1="130" x2="272" y2="140" stroke="#d9363e" stroke-width="2"/></g>
+    <g><circle cx="20" cy="250" r="13" fill="#d9363e"/><text x="20" y="255" fill="#fff">3</text><line x1="26" y1="262" x2="44" y2="272" stroke="#d9363e" stroke-width="2"/></g>
+    <g><circle cx="600" cy="125" r="13" fill="#d9363e"/><text x="600" y="130" fill="#fff">4</text><line x1="600" y1="138" x2="600" y2="155" stroke="#d9363e" stroke-width="2"/></g>
+  </g>
+  <g font-size="16" fill="#1a1a1a" text-anchor="middle"><text x="200" y="500">FRONT</text><text x="600" y="500">BACK</text></g>
+</svg>

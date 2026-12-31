@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design variations</title>
+<meta name="claude:search" content="A picker of design variations for fashion sampling. Each design shows the chosen reference photo beside several variations, each with a front and back flat sketch and a numbered list of what changed. The designer picks one variation per design with radio buttons, adds a tweak note, and saves the choice for Claude. Also called a variation board or design review sheet.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f8f9,#10161f);--card:light-dark(#fff,#18212d);--ink:light-dark(#16243d,#e8edf3);--soft:light-dark(#5a6678,#a4afbd);--acc:light-dark(#0b6b45,#4fc28a);--line:light-dark(#dfe4ea,#2a3644)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Libre Franklin',system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+button{font:inherit;min-height:44px;padding:0 18px;border:0;border-radius:6px;background:var(--acc);color:#fff;font-weight:600;cursor:pointer}
+button.ghost{background:transparent;color:var(--acc);border:2px solid var(--acc)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--acc);color:#fff;padding:32px 16px}
+header div{max-width:1240px;margin:auto}
+h1{margin:0;font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:800}
+header p{margin:8px 0 0;max-width:70ch}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 16px}
+.bar div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#count{margin-right:auto;font-weight:600}
+#msg{flex-basis:100%;color:var(--soft);font-size:14px;min-height:1.4em;margin:0}
+main{max-width:1240px;margin:auto;padding:24px 16px 64px}
+</style>
+<header><div>
+<h1 id="title">Design variations</h1>
+<p id="sub">Each design shows your reference and the variations. Red numbers on a sketch match its list of changes. Pick one per design, add a tweak if you want, then save.</p>
+</div></header>
+<div class="bar"><div>
+<span id="count">0 picked</span>
+<button id="save" hidden>Save picks for Claude</button>
+<button id="dl" hidden>Download sketches</button>
+<button id="copy" class="ghost">Copy picks</button>
+<p id="msg" role="status"></p>
+</div></div>
+<style>
+section{margin-top:40px}
+h2{margin:0 0 4px;font-size:26px;line-height:1.2}
+.note{margin:0 0 14px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.ref,label.card{display:flex;flex-direction:column;background:var(--card);border:2px solid var(--line);border-radius:8px;overflow:hidden}
+.ref{border-style:dashed}
+.ref img{width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--line);display:block}
+label.card{cursor:pointer}
+label.card:has(input:checked){border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+label.card img{width:100%;aspect-ratio:800/520;object-fit:contain;background:#fff;display:block;border-bottom:1px solid var(--line)}
+.body{padding:12px 14px;display:flex;flex-direction:column;gap:6px;flex-grow:1}
+.top{display:flex;gap:8px;align-items:center;font-weight:700}
+.top input{width:22px;height:22px;accent-color:var(--acc);flex:none}
+.tag{font-size:13px;font-weight:600;color:var(--soft)}
+ol{margin:0;padding-left:22px;font-size:15px}
+ol li::marker{color:#d9363e;font-weight:700}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;font-size:14px}
+dt{color:var(--soft)}dd{margin:0}
+.tweak{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.tweak textarea{font:inherit;font-size:16px;min-height:64px;padding:10px;border:2px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+.redo{display:flex;align-items:center;gap:10px;margin-top:10px;font-weight:600;color:var(--soft)}
+.redo input{width:22px;height:22px;accent-color:var(--acc)}
+footer{color:var(--soft);font-size:14px}
+</style>
+<main id="groups"></main>
+<footer><div style="max-width:1240px;margin:auto;padding:0 16px 40px">Sketches are concept flats, not to scale. Graphic sizes are proposals to confirm in sampling. References are for internal inspiration only.</div></footer>
+
+<!-- Claude fills this JSON. Sketches and reference photos are files of the artifact. Write each < as \u003c. -->
+<script id="data" type="application/json">
+{"title":"Design variations","subtitle":"","designs":[
+ {"id":"1","name":"Example design","ref":{"label":"1A Brand Product","url":"https://example.com/product","image":"images/1A.jpg"},
+  "variations":[
+   {"id":"1.1","name":"Variation name","direction":"Close to reference","sketch":"sketches/1.1.svg","changes":["Change 1","Change 2"],"fabric":"","colour":"","details":"","graphic":"","why":""}
+  ]}
+]}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safe=u=>/^https:\/\//.test(u||'')?u:'#';
+const file=u=>/^(images|sketches)\/[\w.-]+$/.test(u||'')?u:'';
+const id=s=>String(s).replace(/[^\w-]/g,'_');
+const KEY='var-picks:'+D.title;
+let st={picks:{},tweaks:{}};
+try{st=Object.assign(st,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+$('title').textContent=D.title;document.title=D.title;
+if(D.subtitle)$('sub').textContent=D.subtitle;
+const spec=v=>[['Fabric',v.fabric],['Colour',v.colour],['Details',v.details],['Graphic',v.graphic],['Fits',v.why]].filter(x=>x[1]).map(([k,x])=>`<dt>${k}</dt><dd>${esc(x)}</dd>`).join('');
+$('groups').innerHTML=D.designs.map(d=>{const r=d.ref||{};return `<section><h2>${esc(d.id)}. ${esc(d.name)}</h2><p class="note">${esc(d.note)}</p><div class="grid">
+<div class="ref">${file(r.image)?`<img src="${esc(file(r.image))}" alt="Reference ${esc(r.label)}" loading="lazy">`:''}<div class="body"><span class="tag">Your reference</span><span>${esc(r.label)}</span>${r.url?`<a href="${esc(safe(r.url))}" target="_blank" rel="noopener">Open product page</a>`:''}</div></div>
+${d.variations.map(v=>`<label class="card">${file(v.sketch)?`<img src="${esc(file(v.sketch))}" alt="Front and back sketch of ${esc(v.name)}" loading="lazy">`:''}<div class="body"><span class="top"><input type="radio" name="d${id(d.id)}" value="${esc(v.id)}" id="v${id(v.id)}">${esc(v.id)} ${esc(v.name)}</span><span class="tag">${esc(v.direction)}</span><ol>${(v.changes||[]).map(c=>`<li>${esc(c)}</li>`).join('')}</ol><dl>${spec(v)}</dl></div></label>`).join('')}
+</div>
+<label class="redo"><input type="radio" name="d${id(d.id)}" value="redo" id="r${id(d.id)}">None of these: show me new variations</label>
+<div class="tweak"><label for="t${id(d.id)}">Your tweak for this design (optional)</label><textarea id="t${id(d.id)}" data-d="${esc(d.id)}" placeholder="For example: short sleeves, move the graphic to the back"></textarea></div>
+</section>`}).join('');
+const vOf=vid=>{for(const d of D.designs)for(const v of d.variations)if(v.id===vid)return v};
+function show(){
+ for(const d of D.designs){const p=st.picks[d.id];const el=p==='redo'?$('r'+id(d.id)):p&&$('v'+id(p));if(el)el.checked=true;const t=$('t'+id(d.id));if(t&&st.tweaks[d.id]!=null)t.value=st.tweaks[d.id]}
+ $('count').textContent=D.designs.filter(d=>st.picks[d.id]).length+' of '+D.designs.length+' decided';
+}
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(x){}};
+document.addEventListener('change',e=>{if(e.target.type!=='radio')return;const d=D.designs.find(d=>'d'+id(d.id)===e.target.name);if(!d)return;st.picks[d.id]=e.target.value;keep();show()});
+document.addEventListener('input',e=>{if(e.target.dataset.d==null)return;st.tweaks[e.target.dataset.d]=e.target.value;keep()});
+const say=t=>$('msg').textContent=t;
+function list(){return D.designs.filter(d=>st.picks[d.id]||st.tweaks[d.id]).map(d=>{const p=st.picks[d.id]||'';const v=p&&p!=='redo'?vOf(p):null;return{design:d.id+'. '+d.name,choice:p==='redo'?'new variations':(v?v.id+' '+v.name:'not picked'),tweak:(st.tweaks[d.id]||'').trim()}})}
+$('copy').onclick=async()=>{const L=list();if(!L.length)return say('Pick at least one variation first.');
+ const t='My variation picks:\n'+L.map(p=>`${p.design}: ${p.choice}${p.tweak?' (tweak: '+p.tweak+')':''}`).join('\n');
+ try{await navigator.clipboard.writeText(t);say('Copied. Paste it into the chat.')}catch(e){say('Copy was blocked. Tell Claude your picks.')}};
+(async()=>{const db=await window.claude?.use?.('db');if(!db)return;$('save').hidden=false;$('save').onclick=async()=>{const L=list();if(!L.length)return say('Pick at least one variation first.');
+ try{await db.doc('picks/variations').set({picks:L,savedAt:new Date().toISOString()});say('Saved. Tell Claude "use my saved variation picks".')}catch(e){say('Could not save ('+(e.code||e.message)+'). Use Copy picks instead.')}}})();
+(async()=>{const dl=await window.claude?.use?.('downloads');if(!dl||!window.JSZip)return;$('dl').hidden=false;$('dl').onclick=async()=>{
+ const V=D.designs.flatMap(d=>d.variations.filter(v=>v.id===st.picks[d.id]&&file(v.sketch)));if(!V.length)return say('Pick at least one variation first.');
+ say('Preparing '+V.length+' sketches…');
+ try{const z=new JSZip();for(const v of V){z.file((v.id+' '+v.name).replace(/[^\w .-]/g,'').slice(0,80)+'.svg',await (await fetch(v.sketch)).blob())}
+  await dl.save({filename:(D.title.replace(/[^\w .-]/g,'')||'variations')+' sketches.zip',data:await z.generateAsync({type:'blob'})});say('Downloaded.')}
+ catch(e){say(e.code==='declined'?'Download cancelled.':'Could not download ('+(e.code||e.message)+').')}}})();
+show();
+}
+</script>
+</body>
+</html>

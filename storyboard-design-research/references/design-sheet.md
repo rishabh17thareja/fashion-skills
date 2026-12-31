@@ -11,5 +11,5 @@
 **Graphic placement:** <graphic, position, size, technique>
 **Construction notes:** <closures, seams, trims>
 **Sizing:** <buyer size spec, or "Buyer standard sizing (pattern master)">
-**Visual:** <concept image or sketch reference>
+**Sketch:** <front and back flat sketch of the chosen variation>
 **Open questions for sampling:**
