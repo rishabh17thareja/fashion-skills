@@ -1,13 +1,23 @@
 # Creating variations from a selected design
 
-## How many and how different
-Make 3 variations per selected design (or the number the designer chose),
-each in a clear direction:
-1. Close: keeps the reference's shape, applies the board's fabric, colour
-   and graphic, with one small twist
-2. Balanced: two or three changes (neckline, sleeve, length, closure)
-3. Bold: a new shape built from the same board elements
-The three must look clearly different from each other in the sketch.
+## Build variations from the board's element menu
+Variations are not small edits of the reference. Each one MIXES elements
+picked from the design board onto the reference shape.
+
+1. Use the element menu from Stage 1: every neckline, sleeve, body
+   shape, fabric, print, colour, trim and graphic seen on the boards,
+   each with an id and its page (e.g. N1 Ruffled stand collar, p3).
+2. Make 5 variations per selected design (or the number chosen). Each
+   uses at least 3 board elements that the reference does not have, from
+   at least 2 different pages.
+3. No two variations of the same design share the same set of elements;
+   together they should cover most of the menu that suits the garment.
+4. Spread them from Close (reference shape, new fabric/print/graphic)
+   to Bold (new neckline, sleeve and body from the board).
+5. Label each with its elements, e.g. "Ruffled stand collar (p3) +
+   mariner stripe (p4) + shamrock oval (p3)".
+Before drawing, list each design's 5 element sets in a small table and
+check rule 3.
 
 ## The method (from the designer's workflow)
 1. Start from the reference's strongest idea (silhouette or pattern).

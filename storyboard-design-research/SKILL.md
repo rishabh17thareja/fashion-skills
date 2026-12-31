@@ -50,7 +50,9 @@ Read `references/storyboard-analysis.md` before starting.
 4. Drop items outside the chosen categories (men's, kids', non-wovens)
    unless asked. Mention what you dropped in one line.
 5. Sort findings into buckets: garment, fabric, colour, print, detail,
-   graphic.
+   graphic. From them build the ELEMENT MENU used later for variations:
+   slots (neckline, sleeve, body shape, fabric/print, trim/detail,
+   graphic and placement), each option with an id and its page.
 6. Present one brief per board (format in storyboard-analysis.md).
 
 Never write briefs from earlier chats or memory. If no deck is attached,
@@ -107,28 +109,34 @@ picker and taps Save. Then ask a card:
 - "Saved my picks" / "I need more references for some"
 - Which designs go to variations: "All picked designs" / "Let me choose"
   (then a multi-select card)
-- Variations per design: 3 (Recommended) / 2
-Read the saved picks and confirm them in one short list.
+- Variations per design: 5 (Recommended) / 3 / 8
+Read the saved picks and confirm them in one short list. Then add the
+picked reference photos (as files) to the research board and republish
+it.
 
 ## Stage 4: Variations with sketches
 Read `references/variation-guide.md`, `references/sketches.md` and
 `references/variation-picker.md`.
 
 1. For EACH selected design, create the chosen number of variations
-   (Close / Balanced / Bold), each with numbered changes, fabric, colour,
-   details, graphic (what, where, size, technique) and fit to the board.
+   (default 5) by mixing board elements from the element menu onto the
+   reference shape (variation-guide.md). Each has its element list,
+   numbered changes, fabric, colour, details, graphic (what, where, size,
+   technique) and fit to the board.
 2. Draw a front and back flat sketch (SVG) for every variation, with red
    numbered markers that match its changes. Render and look at each one;
    fix problems before publishing.
 3. Place every REQUIRED graphic in at least one design.
 4. Build and publish the variation picker: reference photo beside the
-   variation cards, radio buttons, "None of these" and a tweak box per
+   variation cards, radio buttons, "None of these", "Build your own from
+   the board" (the element menu as tappable options) and a tweak box per
    design.
 
 CHECKPOINT 4: the designer picks one variation per design and taps Save.
 Then ask a card: "Saved my picks" / "I want changes first". Read the saved
-picks. For "None of these" make 3 new variations for that design; for a
-tweak, apply it and redraw. Republish and ask again. At most 3 rounds per
+picks. For "None of these" make new variations for that design; for a
+"build your own" choice, sketch it as a new variation; for a tweak, apply
+it and redraw. Republish and ask again. At most 3 rounds per
 design.
 
 ## Stage 5: Review and share
@@ -150,6 +158,9 @@ CHECKPOINT 6 (card): "Approved for sampling" / "Change some sheets".
 - Images over text when reading boards.
 - Every REQUIRED graphic appears in at least one final design.
 - Every reference link shown has been opened and checked.
+- Photos and sketches are uploaded as files with every page that shows
+  them (picker, variations, research board). After each publish, look at
+  the page and confirm they appear; links alone are not enough.
 - Credit every reference. References and their photos are for internal
   inspiration only; never reproduce a brand's product or logo.
 - Graphics are redrawn as original artwork.

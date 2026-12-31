@@ -25,11 +25,15 @@ Claude, and downloads the picked photos as a zip.
    - `image` is `images/<id>.jpg`, or "" when the photo could not be saved.
    - Put marks such as "Sold out" or "Spring 2025" in `why`.
    - Write each `<` in the JSON as `\u003c`.
-3. Publish it as an artifact from files (index.html plus every image in
-   images/), titled like "<buyer> <season> <month> references", with the
+3. Publish it as an artifact from files: index.html AND every file in
+   images/ (list each one in the publish call; never link remote image
+   URLs, they are blocked), titled like "<buyer> <season> <month> references", with the
    capabilities `{"db": {}, "downloads": {}}` so the Save and Download
    buttons work. Keep it private: it holds brand photos for internal use.
-4. When references change, republish the same artifact; do not make a
+4. After publishing, look at the page (render or screenshot it) and
+   confirm the photos actually show. If cards are blank, the image files
+   were not uploaded: publish them and look again.
+5. When references change, republish the same artifact; do not make a
    new one.
 
 ## What the buttons do
