@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design references</title>
+<meta name="claude:search" content="A picker of verified design reference products, grouped by design combination. Each card shows the product photo, brand, price and a link to the product page. The designer picks one reference per combination with radio buttons, saves the choice for Claude and downloads the chosen photos as a zip. Also called a reference board, shortlist or mood board picker.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f8f9,#10161f);--card:light-dark(#fff,#18212d);--ink:light-dark(#16243d,#e8edf3);--soft:light-dark(#5a6678,#a4afbd);--acc:light-dark(#0b6b45,#4fc28a);--line:light-dark(#dfe4ea,#2a3644)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Libre Franklin',system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+button{font:inherit;min-height:44px;padding:0 18px;border:0;border-radius:6px;background:var(--acc);color:#fff;font-weight:600;cursor:pointer}
+button.ghost{background:transparent;color:var(--acc);border:2px solid var(--acc)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--acc);color:#fff;padding:32px 16px}
+header div{max-width:1240px;margin:auto}
+h1{margin:0;font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:800}
+header p{margin:8px 0 0;max-width:70ch}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 16px}
+.bar div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#count{margin-right:auto;font-weight:600}
+#msg{flex-basis:100%;color:var(--soft);font-size:14px;min-height:1.4em;margin:0}
+main{max-width:1240px;margin:auto;padding:24px 16px 64px}
+</style>
+<header><div>
+<h1 id="title">Design references</h1>
+<p id="sub">Every link below was opened and checked: it is a product page and its photo shows the design. Pick one reference per combination, then save or download.</p>
+</div></header>
+<div class="bar"><div>
+<span id="count">0 picked</span>
+<button id="save" hidden>Save picks for Claude</button>
+<button id="dl" hidden>Download picked photos</button>
+<button id="copy" class="ghost">Copy picks</button>
+<p id="msg" role="status"></p>
+</div></div>
+<style>
+section{margin-top:36px}
+h2{margin:0 0 4px;font-size:24px;line-height:1.2}
+.note{margin:0 0 14px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:16px}
+label.card{display:flex;flex-direction:column;background:var(--card);border:2px solid var(--line);border-radius:8px;overflow:hidden;cursor:pointer}
+label.card:has(input:checked){border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.card img{width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--line);display:block}
+.noimg{aspect-ratio:3/4;display:grid;place-items:center;background:var(--line);color:var(--soft);padding:16px;text-align:center}
+.body{padding:12px 14px;display:flex;flex-direction:column;gap:4px;flex-grow:1}
+.top{display:flex;gap:8px;align-items:center;font-weight:600}
+.top input{width:22px;height:22px;accent-color:var(--acc);flex:none}
+.meta{color:var(--soft);font-size:14px}
+.why{font-size:14px}
+label.none{justify-content:center;align-items:center;min-height:120px;color:var(--soft);font-weight:600;gap:10px;flex-direction:row}
+label.none input{width:22px;height:22px;accent-color:var(--acc)}
+footer{color:var(--soft);font-size:14px}
+</style>
+<main id="groups"></main>
+<footer><div style="max-width:1240px;margin:auto;padding:0 16px 40px">References are for internal inspiration only. Never copy a brand's product or logo. Prices and stock can change; each card shows the date it was checked.</div></footer>
+
+<!-- Claude fills this JSON. Images are files of the artifact, e.g. images/1A.jpg. Write each < as \u003c. -->
+<script id="data" type="application/json">
+{"title":"Design references","subtitle":"","groups":[
+ {"id":"1","name":"Example combination","note":"Garment (page) in fabric (page) with graphic (page)","refs":[
+  {"id":"1A","brand":"Brand","product":"Product name","price":"$100","site":"site.com","url":"https://example.com/product","image":"images/1A.jpg","why":"Why it fits","checked":"2026-12-31"}
+ ]}
+]}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safe=u=>/^https:\/\//.test(u||'')?u:'#';
+const img=u=>/^images\/[\w.-]+$/.test(u||'')?u:'';
+const KEY='ref-picks:'+D.title;
+let picks={};
+try{picks=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+$('title').textContent=D.title;
+if(D.subtitle)$('sub').textContent=D.subtitle;
+document.title=D.title;
+$('groups').innerHTML=D.groups.map(g=>`<section><h2>${esc(g.id)}. ${esc(g.name)}</h2><p class="note">${esc(g.note)}</p><div class="grid">${
+ g.refs.map(r=>`<label class="card"><${img(r.image)?`img src="${esc(img(r.image))}" alt="${esc(r.brand+' '+r.product)}" loading="lazy"`:'div class="noimg"'}>${img(r.image)?'':'Photo not saved. Open the link to see it.</div>'}<div class="body"><span class="top"><input type="radio" name="g${esc(g.id)}" value="${esc(r.id)}" id="r${esc(r.id)}">${esc(r.id)}. ${esc(r.brand)}</span><span>${esc(r.product)}</span><span class="meta">${esc(r.price)} · ${esc(r.site)} · checked ${esc(r.checked)}</span><span class="why">${esc(r.why)}</span><a href="${esc(safe(r.url))}" target="_blank" rel="noopener">Open product page</a></div></label>`).join('')
+}<label class="card none"><input type="radio" name="g${esc(g.id)}" value="" id="n${esc(g.id)}">None of these</label></div></section>`).join('');
+const refOf=id=>{for(const g of D.groups)for(const r of g.refs)if(r.id===id)return{g,r}};
+function chosen(){return D.groups.map(g=>picks[g.id]&&refOf(picks[g.id])).filter(Boolean)}
+function show(){
+ for(const g of D.groups){const v=picks[g.id];const el=v===''?$('n'+g.id):v&&$('r'+v);if(el)el.checked=true}
+ const n=chosen().length;$('count').textContent=n+' of '+D.groups.length+' picked';
+}
+document.addEventListener('change',e=>{
+ if(e.target.type!=='radio')return;
+ picks[e.target.name.slice(1)]=e.target.value;
+ try{localStorage.setItem(KEY,JSON.stringify(picks))}catch(x){}
+ show();
+});
+const say=t=>$('msg').textContent=t;
+function list(){return chosen().map(({g,r})=>({combination:g.id+'. '+g.name,ref:r.id,brand:r.brand,product:r.product,url:r.url,image:r.image}))}
+$('copy').onclick=async()=>{
+ const L=list();if(!L.length)return say('Pick at least one reference first.');
+ const t='My picks:\n'+L.map(p=>`${p.ref} (${p.combination}): ${p.brand} ${p.product} ${p.url}`).join('\n');
+ try{await navigator.clipboard.writeText(t);say('Copied. Paste it into the chat.')}catch(e){say('Copy was blocked. Your picks: '+L.map(p=>p.ref).join(', '))}
+};
+(async()=>{
+ const db=await window.claude?.use?.('db');
+ if(db){$('save').hidden=false;$('save').onclick=async()=>{
+  const L=list();if(!L.length)return say('Pick at least one reference first.');
+  try{await db.doc('picks/current').set({picks:L,savedAt:new Date().toISOString()});say('Saved. Tell Claude "use my saved picks".')}
+  catch(e){say('Could not save ('+(e.code||e.message)+'). Use Copy picks instead.')}
+ }}
+})();
+(async()=>{
+ const dl=await window.claude?.use?.('downloads');
+ if(!dl||!window.JSZip)return;
+ $('dl').hidden=false;
+ $('dl').onclick=async()=>{
+  const L=chosen().filter(({r})=>img(r.image));
+  if(!L.length)return say('Pick at least one reference with a photo first.');
+  say('Preparing '+L.length+' photos…');
+  try{
+   const z=new JSZip();const lines=[];
+   for(const {g,r} of L){
+    const b=await (await fetch(r.image)).blob();
+    const ext=(r.image.split('.').pop()||'jpg').toLowerCase();
+    z.file(`${r.id} ${r.brand} ${r.product}`.replace(/[^\w .-]/g,'').slice(0,80)+'.'+ext,b);
+    lines.push(`${r.id}\t${g.id}. ${g.name}\t${r.brand}\t${r.product}\t${r.url}`);
+   }
+   z.file('picks.txt','Ref\tCombination\tBrand\tProduct\tLink\n'+lines.join('\n'));
+   const blob=await z.generateAsync({type:'blob'});
+   await dl.save({filename:(D.title.replace(/[^\w .-]/g,'')||'references')+' picks.zip',data:blob});
+   say('Downloaded. Attach the zip or tell Claude your picks for the next step.');
+  }catch(e){say(e.code==='declined'?'Download cancelled.':'Could not download ('+(e.code||e.message)+').')}
+ };
+})();
+show();
+}
+</script>
+</body>
+</html>

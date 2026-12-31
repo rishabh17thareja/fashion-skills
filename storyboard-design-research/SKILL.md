@@ -45,6 +45,10 @@ Read `references/storyboard-analysis.md` before starting.
 6. Present one brief per board using the format in
    `references/storyboard-analysis.md`.
 
+Never write briefs from notes in earlier chats or from memory. If no deck
+is attached in this chat, ask for it and wait, unless the designer says to
+go ahead without it; then mark every brief "not re-checked".
+
 CHECKPOINT 1: ask the designer to approve or correct the briefs.
 
 ## Stage 1b: Build combinations (skip if grouping is "By page")
@@ -63,6 +67,12 @@ Read the combinations section of `references/storyboard-analysis.md`.
 
 CHECKPOINT 1b: the designer keeps, edits, drops or adds combinations.
 
+Then publish the research board BEFORE asking about websites: one artifact
+with a section of approved briefs (palette strip, seen in images, prints,
+must-use graphics, search keywords per board) and a section of approved
+combinations (one card each: colour strip, elements with page numbers,
+graphic placement). Update this same board after every later checkpoint.
+
 ## Stage 2: Choose research sources
 Read `references/brand-sources.md`.
 
@@ -73,16 +83,32 @@ Read `references/brand-sources.md`.
 CHECKPOINT 2: wait for the selection.
 
 ## Stage 3: Research and shortlist
+Read `references/link-validation.md` and `references/reference-picker.md`.
+
 1. Use web search. For each approved combination (or each board's search
    keywords when grouping is "By page"), search the selected sites,
-   preferring new arrivals and the current season.
-2. Collect candidates with: brand, product name, link, image link if
-   available, and one line on why it fits the brief.
-3. If a site cannot be reached, say so and ask for screenshots or links.
-4. Present 3-5 candidates per combination (or 5-8 per board when grouping
-   is "By page"), best first.
+   preferring new arrivals and the current or last season. Use one
+   country's version of every site (default US) so prices compare.
+2. Collect 5-8 raw candidates per combination: brand, product name, link,
+   one line on why it fits.
+3. VALIDATE EVERY LINK before showing it (link-validation.md): open the
+   page, confirm it is one product page for that product with its photo,
+   get the main image, save it, and look at it to confirm it shows the
+   design. Drop anything that fails. Never show an unchecked link.
+4. Keep the best 3 that pass per combination (5-8 per board for "By
+   page"). If fewer than 2 pass, search again once; then report the gap.
+5. If a site gives nothing usable, try its own search page once, then say
+   so and ask for links or screenshots.
+6. Build and publish the reference picker (reference-picker.md): photo
+   cards grouped by combination, a radio button per card, "Save picks for
+   Claude" and "Download picked photos".
+7. In chat, give a short summary: how many links checked, how many passed,
+   what was dropped and why, and any gaps.
 
-CHECKPOINT 3: the designer selects which candidates to use as bases.
+CHECKPOINT 3: the designer picks one reference per combination in the
+picker, then saves or downloads. Read the saved picks (or the pasted list
+or the attached zip) and confirm them back before Stage 4. The saved photos
+stay in the working folder, so use them directly in Stage 4 and 5.
 
 ## Stage 4: Create variations
 Read `references/variation-guide.md`.
@@ -123,6 +149,7 @@ CHECKPOINT 6: final approval before handover to sampling.
 - Credit every reference with its link. References are for internal
   inspiration only; never reproduce a brand's product or logo.
 - Ask grouped questions with options, not open-ended questions.
+- Every reference link shown to the designer has been opened and checked.
 - At most 3 revision rounds per variation; then summarise and ask how
   to proceed.
 - If the designer states a preference (e.g. "no collars for this buyer"),
