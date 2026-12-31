@@ -19,6 +19,10 @@ Ask in ONE message, only for what is missing:
 - Buyer (e.g. J.Crew Factory, LOFT) and season
 - Categories to focus on (e.g. women's wovens: blouses, shirts, dresses)
 - Which pages or themes to cover (default: all concept boards)
+- How to group the boards for research, as selectable options:
+  1. By month / delivery (default): combine all boards of the same month
+  2. By page: research each board on its own
+  3. Custom: the designer lists which pages go together
 - How many final designs are wanted
 
 If a buyer file exists in `buyers/`, read it for style notes and sizing.
@@ -36,10 +40,28 @@ Read `references/storyboard-analysis.md` before starting.
    used somewhere in the designs.
 4. Drop items outside the chosen categories (men's, kids', non-wovens)
    unless the designer asks for them. Mention what you dropped in one line.
-5. Present one brief per board using the format in
+5. Sort each board's findings into element buckets: garment, fabric,
+   colour, print, detail, graphic.
+6. Present one brief per board using the format in
    `references/storyboard-analysis.md`.
 
 CHECKPOINT 1: ask the designer to approve or correct the briefs.
+
+## Stage 1b: Build combinations (skip if grouping is "By page")
+Read the combinations section of `references/storyboard-analysis.md`.
+
+1. For each group, combine elements ACROSS its boards: a garment from one
+   board with the fabric, colour or print of another and a detail or
+   graphic from a third. Combinations within one board are also allowed.
+2. Keep only combinations that make sense for the chosen categories and
+   the buyer. Rank them by how strongly they express the group's themes.
+3. Show the top 8-12 combinations per group as a table: combination
+   name, garment (source page), fabric/print (source page),
+   detail/graphic (source page), search keywords.
+4. Make sure every REQUIRED graphic of the group appears in at least one
+   combination.
+
+CHECKPOINT 1b: the designer keeps, edits, drops or adds combinations.
 
 ## Stage 2: Choose research sources
 Read `references/brand-sources.md`.
@@ -51,12 +73,14 @@ Read `references/brand-sources.md`.
 CHECKPOINT 2: wait for the selection.
 
 ## Stage 3: Research and shortlist
-1. Use web search. For each search keyword, search the selected sites,
+1. Use web search. For each approved combination (or each board's search
+   keywords when grouping is "By page"), search the selected sites,
    preferring new arrivals and the current season.
 2. Collect candidates with: brand, product name, link, image link if
    available, and one line on why it fits the brief.
 3. If a site cannot be reached, say so and ask for screenshots or links.
-4. Present 5-8 candidates per board, grouped by board, best first.
+4. Present 3-5 candidates per combination (or 5-8 per board when grouping
+   is "By page"), best first.
 
 CHECKPOINT 3: the designer selects which candidates to use as bases.
 
@@ -64,7 +88,7 @@ CHECKPOINT 3: the designer selects which candidates to use as bases.
 Read `references/variation-guide.md`.
 
 For each selected base, propose 2-3 variations. Each variation must:
-- apply the board's requirements (fabric, colour, print, embroidery)
+- apply its combination's or board's requirements (fabric, colour, print, embroidery)
 - place at least one REQUIRED graphic where it suits the garment
 - add one or two original twists (neckline, sleeve, collar, trims)
 - differ clearly from the base: inspiration, never a copy

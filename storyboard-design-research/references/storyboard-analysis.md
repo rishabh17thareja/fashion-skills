@@ -39,3 +39,31 @@ harp postcard
 **Palette:** indigo, navy, chambray blue, cream, shamrock green
 **Search keywords:** chambray ruffle-cuff blouse, sleeveless denim
 fit-and-flare dress, embroidered chambray shirt, denim shirt dress
+
+## Combinations across boards (grouping by month or custom)
+
+### Element buckets (fill per board)
+| Bucket | Example (Feb, illustrative) |
+|---|---|
+| Garment | woven shirt, shirt dress, barn jacket, trench, denim jacket |
+| Fabric | chambray, denim, cotton poplin, corduroy |
+| Colour | emerald green, navy, ivory, indigo |
+| Print / pattern | mariner stripe, block-print floral, gingham |
+| Detail | contrast collar, ruffle cuff, embroidery, tie neck |
+| Graphic (REQUIRED) | shamrock, harp postcard, "well read" heart |
+
+### How to combine
+- Take a garment from one board, then a fabric/colour/print from another,
+  then a detail or graphic from a third.
+- Drop combinations that clash, are outside the chosen categories, or do
+  not suit the buyer's customer.
+- Prefer combinations that express two or more of the group's themes.
+- Cover every REQUIRED graphic at least once.
+- Keep the 8-12 strongest per group; never list every possible pairing.
+
+### Combination table format
+| Combination | Garment (page) | Fabric/print (page) | Detail/graphic (page) | Search keywords |
+|---|---|---|---|---|
+| Green mariner-stripe poplin shirt | Woven shirt (5) | Mariner stripe (4) | Emerald green (3) | green striped poplin shirt |
+| Chambray shirt dress, shamrock embroidery | Shirt dress (5) | Chambray (5) | Shamrock (3, 5) | chambray shirt dress embroidered |
+| Navy/ivory cotton barn jacket | Barn jacket (4) | Navy/ivory (4) | Green corduroy collar (3) | cotton barn jacket corduroy collar |
